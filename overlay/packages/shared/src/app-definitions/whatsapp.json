@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "whatsapp",
+  "name": "WhatsApp",
+  "description": "Connect a Paperclip agent to an allowlisted WhatsApp direct-message account using linked-device pairing.",
+  "categories": [
+    "communication"
+  ],
+  "featured": false,
+  "branding": {
+    "logoUrl": "/brands/apps/whatsapp.svg"
+  },
+  "urlPatterns": [
+    "https://www.whatsapp.com/*"
+  ],
+  "methods": [
+    {
+      "key": "chat-agent",
+      "label": "Chat with an agent",
+      "purpose": "channel",
+      "provider": "whatsapp",
+      "transport": "chat_sdk",
+      "auth": "none",
+      "ownershipModes": [
+        "customer"
+      ],
+      "whenToUse": "Pair an account you control and allow specific phone numbers to message one agent.",
+      "guidanceMd": "Pair using WhatsApp Linked devices. A sender allowlist is required. Direct text only; groups and media are unsupported. Uses the unofficial Baileys protocol.",
+      "consoleLinks": {
+        "docs": "https://baileys.wiki/docs/intro"
+      },
+      "riskTier": "S3",
+      "requiredResourceFilters": [
+        "direct_message"
+      ]
+    }
+  ]
+}

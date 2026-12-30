@@ -1,0 +1,11 @@
+{
+  "baseDescription": "Installed Paperclip source snapshot; installer checks exact patch compatibility before writing.",
+  "files": [
+    "packages/shared/src/app-definitions/whatsapp.json",
+    "ui/src/pages/apps/chat/WhatsAppConnectStep.tsx",
+    "server/src/services/chat-channels/whatsapp/session-store.ts",
+    "server/src/services/chat-channels/whatsapp/session.ts",
+    "server/src/services/chat-channels/whatsapp/adapter.ts"
+  ],
+  "patchSha256": "0fcc891b3572c93f631f944a6bdfca4d53950e0f491a047bbeabd3c6ad88932e"
+}

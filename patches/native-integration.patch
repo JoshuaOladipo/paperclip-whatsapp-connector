@@ -1,0 +1,478 @@
+diff --git a/packages/shared/src/app-definitions.generated.ts b/packages/shared/src/app-definitions.generated.ts
+index 8d4e020..fc8690c 100644
+--- a/packages/shared/src/app-definitions.generated.ts
++++ b/packages/shared/src/app-definitions.generated.ts
+@@ -1,3 +1,4 @@
++import whatsapp from "./app-definitions/whatsapp.json" with { type: "json" };
+ import a0 from "./app-definitions/agentmail.json" with { type: "json" };
+ import a1 from "./app-definitions/zapier.json" with { type: "json" };
+ import a2 from "./app-definitions/arcade.json" with { type: "json" };
+@@ -108,4 +109,4 @@ import a106 from "./app-definitions/paperclip-notebook.json" with { type: "json"
+ import a107 from "./app-definitions/unikraft.json" with { type: "json" };
+ import a108 from "./app-definitions/speko.json" with { type: "json" };
+ import type { AppDefinition } from "./types/app-definition.js";
+-export const APP_DEFINITIONS=[a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16,a17,a18,a19,a20,a21,a22,a23,a24,a25,a26,a27,a28,a29,a30,a31,a32,a33,a34,a35,a36,a37,a38,a39,a40,a41,a42,a43,a44,a45,a46,a47,a48,a49,a50,a51,a52,a53,a54,a55,a56,a57,a58,a59,a60,a61,a62,a63,a64,a65,a66,a67,a68,a69,a70,a71,a72,a73,a74,a75,a76,a77,a78,a79,a80,a81,a82,a83,a84,a85,a86,a87,a88,a89,a90,a91,a92,a93,a94,a95,a96,a97,a98,a99,a100,a101,a102,a103,a104,a105,a106,a107,a108] as AppDefinition[];
++export const APP_DEFINITIONS=[whatsapp,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,a16,a17,a18,a19,a20,a21,a22,a23,a24,a25,a26,a27,a28,a29,a30,a31,a32,a33,a34,a35,a36,a37,a38,a39,a40,a41,a42,a43,a44,a45,a46,a47,a48,a49,a50,a51,a52,a53,a54,a55,a56,a57,a58,a59,a60,a61,a62,a63,a64,a65,a66,a67,a68,a69,a70,a71,a72,a73,a74,a75,a76,a77,a78,a79,a80,a81,a82,a83,a84,a85,a86,a87,a88,a89,a90,a91,a92,a93,a94,a95,a96,a97,a98,a99,a100,a101,a102,a103,a104,a105,a106,a107,a108] as AppDefinition[];
+diff --git a/packages/shared/src/app-definitions.ts b/packages/shared/src/app-definitions.ts
+index 278ec99..7b50059 100644
+--- a/packages/shared/src/app-definitions.ts
++++ b/packages/shared/src/app-definitions.ts
+@@ -42,6 +42,7 @@ export const CONNECTABLE_APP_SLUGS = new Set([
+   "speko",
+   "microsoft-teams",
+   "telegram",
++  "whatsapp",
+   "imessage-photon",
+ ]);
+ 
+diff --git a/packages/shared/src/types/app-definition.ts b/packages/shared/src/types/app-definition.ts
+index f55fad8..e5ea587 100644
+--- a/packages/shared/src/types/app-definition.ts
++++ b/packages/shared/src/types/app-definition.ts
+@@ -2,7 +2,7 @@ import type { ConnectionGrantKind, ToolConnectionOwnership, ToolConnectionPurpos
+ export type AppCategory = "ai"|"analytics"|"commerce"|"communication"|"content"|"data"|"developer"|"productivity"|"other";
+ export type OAuthRedirectConstraints = "https-or-loopback-http";
+ export interface FieldDef { key:string; label:string; type:"text"|"password"|"textarea"|"datetime"|"select"|"checkbox"; required?:boolean; advanced?:boolean; hidden?:boolean; placeholder?:string; helperMd?:string; secret?:boolean; prefix?:string; defaultValue?:string|boolean; validation?:{pattern?:string;maxLength?:number}; options?:Array<{value:string;label:string}>; transport?:{location:"query"|"header";name:string;format?:"string"|"csv"|"boolean";omitFalse?:boolean} }
+-export interface ConnectionMethodDef { ai?: import("../ai-connections.js").AiConnectionMetadata; key:string; label?:string; purpose?:ToolConnectionPurpose; provider?:"slack"|"github"|"discord"|"microsoft-teams"|"telegram"|"agentmail"|"imessage-photon"|"speko"; transport:ToolConnectionTransport; auth:"oauth"|"api_key"|"none"; oauthStrategy?:"paperclip_cloud_connector"|"paperclip_id_connector"; connectorProfile?:string; oauthClientSecretRequired?:boolean; oauthClientRegistration?:"dcr";  capabilityProfile?:{key:string;label:string;description?:string}; grantKinds?:ConnectionGrantKind[]; ownershipModes:ToolConnectionOwnership[]; whenToUse:string; defaults?:{serverUrl?:string;serverUrlTemplate?:string;discoveryUrl?:string|null;serviceHost?:string;templateKey?:string;authorizationEndpoint?:string;tokenEndpoint?:string;metadataUrl?:string;scopesHint?:string[];oauthAuthorizationParams?:{access_type?:"offline";prompt?:"consent"};toolArgumentDefaults?:Record<string,unknown>;mcpSessionRequired?:boolean}; tenantFields?:FieldDef[]; extensionFields?:FieldDef[]; configRequirements?:{atLeastOneOf?:string[]}; credentialFields?:FieldDef[]; keyPlacement?:{location:"header"|"query"|"body_json"|"env";name:string;prefix?:string|null}; credentialSources?:{vercelConnect?:{services:string[];principalModes:VercelConnectPrincipalMode[];scopes:string[];header:{name:string;prefix?:string|null}}}; guidanceMd:string; consoleLinks?:{register?:string;keys?:string;settings?:string;docs?:string}; warnings?:string[]; variants?:Array<{key:string;label:string;whenToUse:string;tenantFields?:FieldDef[]}>; riskTier:"S1"|"S2"|"S3"|"S4"; requiredResourceFilters?:string[] }
++export interface ConnectionMethodDef { ai?: import("../ai-connections.js").AiConnectionMetadata; key:string; label?:string; purpose?:ToolConnectionPurpose; provider?:"slack"|"github"|"discord"|"microsoft-teams"|"whatsapp"|"telegram"|"agentmail"|"imessage-photon"|"speko"; transport:ToolConnectionTransport; auth:"oauth"|"api_key"|"none"; oauthStrategy?:"paperclip_cloud_connector"|"paperclip_id_connector"; connectorProfile?:string; oauthClientSecretRequired?:boolean; oauthClientRegistration?:"dcr";  capabilityProfile?:{key:string;label:string;description?:string}; grantKinds?:ConnectionGrantKind[]; ownershipModes:ToolConnectionOwnership[]; whenToUse:string; defaults?:{serverUrl?:string;serverUrlTemplate?:string;discoveryUrl?:string|null;serviceHost?:string;templateKey?:string;authorizationEndpoint?:string;tokenEndpoint?:string;metadataUrl?:string;scopesHint?:string[];oauthAuthorizationParams?:{access_type?:"offline";prompt?:"consent"};toolArgumentDefaults?:Record<string,unknown>;mcpSessionRequired?:boolean}; tenantFields?:FieldDef[]; extensionFields?:FieldDef[]; configRequirements?:{atLeastOneOf?:string[]}; credentialFields?:FieldDef[]; keyPlacement?:{location:"header"|"query"|"body_json"|"env";name:string;prefix?:string|null}; credentialSources?:{vercelConnect?:{services:string[];principalModes:VercelConnectPrincipalMode[];scopes:string[];header:{name:string;prefix?:string|null}}}; guidanceMd:string; consoleLinks?:{register?:string;keys?:string;settings?:string;docs?:string}; warnings?:string[]; variants?:Array<{key:string;label:string;whenToUse:string;tenantFields?:FieldDef[]}>; riskTier:"S1"|"S2"|"S3"|"S4"; requiredResourceFilters?:string[] }
+ export interface AppDefinition { experimentalFeatureKey?: import("../feature-catalog.js").InstanceFeatureKey; aiConnectionRouter?: { pluginKey: string }; agentInstructions?: import("../connection-instructions.js").ConnectionInstructionTemplate; schemaVersion:1; slug:string; name:string; description:string; categories:AppCategory[]; tags?:string[]; featured?:boolean; branding:{logoUrl:string;darkLogoUrl?:string;backgroundColor?:string;accentColor?:string}; urlPatterns:string[]; docsUrl?:string; setupPrerequisite?:{title:string;description:string;steps?:string[];actionLabel:string;actionUrl:string}; redirectConstraints?:OAuthRedirectConstraints; methods:ConnectionMethodDef[]; suggestable?:boolean; availability?:{available:boolean;reason?:string;robotEmail?:string}; ownershipAvailability?:Partial<Record<ToolConnectionOwnership,boolean>> }
+ 
+ export type SelfServeMcpAuthMode =
+diff --git a/packages/shared/src/types/chat-channels.ts b/packages/shared/src/types/chat-channels.ts
+index e83627f..2000e6e 100644
+--- a/packages/shared/src/types/chat-channels.ts
++++ b/packages/shared/src/types/chat-channels.ts
+@@ -12,6 +12,7 @@ export const CHAT_PROVIDERS = [
+   "discord",
+   "microsoft-teams",
+   "telegram",
++  "whatsapp",
+   "speko",
+   "agentmail",
+   "imessage-photon",
+diff --git a/packages/shared/src/validators/app-definition.ts b/packages/shared/src/validators/app-definition.ts
+index 9fb6602..faf92ec 100644
+--- a/packages/shared/src/validators/app-definition.ts
++++ b/packages/shared/src/validators/app-definition.ts
+@@ -8,7 +8,7 @@ const appBrandAssetUrlSchema=z.string().refine((value)=>{
+  try{return new URL(value).protocol==="https:";}catch{return false;}
+ },{message:"Brand assets must be HTTPS URLs or local /brands/apps SVG/PNG paths"});
+ const field=z.object({key:z.string().min(1),label:z.string().min(1),type:z.enum(["text","password","textarea","datetime","select","checkbox"]),required:z.boolean().optional(),advanced:z.boolean().optional(),hidden:z.boolean().optional(),placeholder:z.string().optional(),helperMd:z.string().optional(),secret:z.boolean().optional(),prefix:z.string().optional(),defaultValue:z.union([z.string(),z.boolean()]).optional(),validation:z.object({pattern:z.string().optional(),maxLength:z.number().int().positive().optional()}).optional(),options:z.array(z.object({value:z.string(),label:z.string()})).optional(),transport:z.object({location:z.enum(["query","header"]),name:z.string().min(1),format:z.enum(["string","csv","boolean"]).optional(),omitFalse:z.boolean().optional()}).optional()}).superRefine((v,c)=>{if(v.required&&v.type!=="checkbox"&&!v.placeholder)c.addIssue({code:"custom",message:"Required fields need placeholders",path:["placeholder"]});if(v.type==="select"&&(!v.options||v.options.length===0))c.addIssue({code:"custom",message:"Select fields need options",path:["options"]});if(v.hidden&&v.defaultValue===undefined)c.addIssue({code:"custom",message:"Hidden fields need defaults",path:["defaultValue"]})});
+-export const connectionMethodDefSchema=z.object({key:z.string().min(1),label:z.string().min(1).optional(),purpose:z.union([toolConnectionPurposeSchema,z.literal("ai")]).optional(),provider:z.enum(["slack","github","discord","microsoft-teams","telegram","speko","agentmail","imessage-photon"]).optional(),transport:z.union([toolConnectionTransportSchema,z.literal("runtime_auth")]),ai:aiConnectionMetadataSchema.optional(),auth:z.enum(["oauth","api_key","none"]),oauthStrategy:z.enum(["paperclip_cloud_connector","paperclip_id_connector"]).optional(),connectorProfile:z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/).optional(),oauthClientSecretRequired:z.boolean().optional(),oauthClientRegistration:z.literal("dcr").optional(),capabilityProfile:z.object({key:z.string().min(1),label:z.string().min(1),description:z.string().min(1).optional()}).optional(),grantKinds:z.array(connectionGrantKindSchema).min(1).optional(),ownershipModes:z.array(toolConnectionOwnershipSchema).min(1),whenToUse:z.string().min(1),defaults:z.object({serverUrl:z.string().url().optional(),serverUrlTemplate:z.string().regex(/^https:\/\//).optional(),discoveryUrl:z.string().url().nullable().optional(),serviceHost:z.string().optional(),templateKey:z.string().optional(),authorizationEndpoint:z.string().url().optional(),tokenEndpoint:z.string().url().optional(),metadataUrl:z.string().url().optional(),scopesHint:z.array(z.string()).optional(),oauthAuthorizationParams:z.object({access_type:z.literal("offline").optional(),prompt:z.literal("consent").optional()}).optional(),toolArgumentDefaults:z.record(z.string(),z.unknown()).optional(),mcpSessionRequired:z.boolean().optional()}).optional(),tenantFields:z.array(field).optional(),extensionFields:z.array(field).optional(),configRequirements:z.object({atLeastOneOf:z.array(z.string().min(1)).min(1).optional()}).optional(),credentialFields:z.array(field).optional(),keyPlacement:z.object({location:z.enum(["header","query","body_json","env"]),name:z.string().min(1),prefix:z.string().nullable().optional()}).optional(),credentialSources:z.object({vercelConnect:z.object({services:z.array(z.string().min(1)).min(1),principalModes:z.array(z.enum(["app","user"])).min(1),scopes:z.array(z.string().min(1)).min(1),header:z.object({name:z.string().min(1),prefix:z.string().nullable().optional()})}).optional()}).optional(),guidanceMd:z.string().min(1),consoleLinks:z.object({register:z.string().url().optional(),keys:z.string().url().optional(),settings:z.string().url().optional(),docs:z.string().url().optional()}).optional(),warnings:z.array(z.string()).optional(),variants:z.array(z.object({key:z.string(),label:z.string(),whenToUse:z.string(),tenantFields:z.array(field).optional()})).optional(),riskTier:z.enum(["S1","S2","S3","S4"]),requiredResourceFilters:z.array(z.string()).optional()}).superRefine((v,c)=>{if((v.transport==="runtime_auth")!==Boolean(v.ai))c.addIssue({code:"custom",message:"Runtime authentication requires AI metadata and AI metadata requires runtime_auth",path:["ai"]});if(v.ai&&!AI_CONNECTION_CAPABILITIES[v.ai.provider].methods[v.ai.method])c.addIssue({code:"custom",message:"Unsupported AI sign-in method",path:["ai","method"]});if(v.ai&&v.auth!==(v.ai.method==="subscription"?"oauth":"api_key"))c.addIssue({code:"custom",message:"AI sign-in method must match authentication",path:["auth"]});if(v.oauthClientRegistration&&(v.auth!=="oauth"||v.transport!=="mcp_remote"||!v.ownershipModes.includes("dcr")))c.addIssue({code:"custom",message:"DCR client registration requires a remote MCP OAuth method with DCR ownership",path:["oauthClientRegistration"]});if(v.defaults?.mcpSessionRequired&&v.transport!=="mcp_remote")c.addIssue({code:"custom",message:"MCP session initialization preferences require remote MCP transport",path:["defaults","mcpSessionRequired"]});const purpose=v.purpose??"tool";if((purpose==="ai")!==(v.transport==="runtime_auth"))c.addIssue({code:"custom",message:"AI methods require runtime_auth and runtime_auth requires AI purpose",path:["purpose"]});if(["chat_sdk","voice"].includes(v.transport)&&purpose!=="channel")c.addIssue({code:"custom",message:"Chat SDK methods must be channel connections",path:["purpose"]});if(purpose==="channel"&&!["chat_sdk","voice"].includes(v.transport)&&!(v.provider==="agentmail"&&v.transport==="rest_api"))c.addIssue({code:"custom",message:"Channel connections must use the Chat SDK transport",path:["transport"]});if(purpose==="channel"&&((v.provider==="speko")!==(v.transport==="voice")))c.addIssue({code:"custom",message:"Speko channels require the voice transport",path:["transport"]});if(purpose==="channel"&&!v.provider)c.addIssue({code:"custom",message:"Channel connections require a chat provider",path:["provider"]});if(v.auth==="api_key"&&!v.keyPlacement&&purpose!=="channel")c.addIssue({code:"custom",message:"API-key tool methods require keyPlacement",path:["keyPlacement"]});if(v.oauthStrategy&&v.auth!=="oauth")c.addIssue({code:"custom",message:"OAuth strategies require OAuth auth",path:["oauthStrategy"]});if(v.oauthStrategy&&!v.connectorProfile)c.addIssue({code:"custom",message:"Paperclip Cloud connector methods require connectorProfile",path:["connectorProfile"]});if(v.connectorProfile&&!v.oauthStrategy)c.addIssue({code:"custom",message:"connectorProfile requires a Paperclip Cloud OAuth strategy",path:["connectorProfile"]});if(v.credentialSources?.vercelConnect&&(v.transport!=="mcp_remote"||v.auth==="none"))c.addIssue({code:"custom",message:"Vercel Connect requires an authenticated remote MCP method",path:["credentialSources","vercelConnect"]});const keys=new Set([...(v.tenantFields??[]),...(v.extensionFields??[])].map((entry)=>entry.key));for(const key of v.configRequirements?.atLeastOneOf??[])if(!keys.has(key))c.addIssue({code:"custom",message:"Config requirement references an unknown field",path:["configRequirements","atLeastOneOf"]});if(v.defaults?.serverUrl&&v.defaults.serverUrlTemplate)c.addIssue({code:"custom",message:"Use either serverUrl or serverUrlTemplate",path:["defaults"]});for(const placeholder of v.defaults?.serverUrlTemplate?.matchAll(/\{([a-zA-Z0-9_-]+)\}/g)??[])if(!keys.has(placeholder[1]))c.addIssue({code:"custom",message:"Server URL template references an unknown field",path:["defaults","serverUrlTemplate"]})});
++export const connectionMethodDefSchema=z.object({key:z.string().min(1),label:z.string().min(1).optional(),purpose:z.union([toolConnectionPurposeSchema,z.literal("ai")]).optional(),provider:z.enum(["slack","github","discord","microsoft-teams","telegram","whatsapp","speko","agentmail","imessage-photon"]).optional(),transport:z.union([toolConnectionTransportSchema,z.literal("runtime_auth")]),ai:aiConnectionMetadataSchema.optional(),auth:z.enum(["oauth","api_key","none"]),oauthStrategy:z.enum(["paperclip_cloud_connector","paperclip_id_connector"]).optional(),connectorProfile:z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/).optional(),oauthClientSecretRequired:z.boolean().optional(),oauthClientRegistration:z.literal("dcr").optional(),capabilityProfile:z.object({key:z.string().min(1),label:z.string().min(1),description:z.string().min(1).optional()}).optional(),grantKinds:z.array(connectionGrantKindSchema).min(1).optional(),ownershipModes:z.array(toolConnectionOwnershipSchema).min(1),whenToUse:z.string().min(1),defaults:z.object({serverUrl:z.string().url().optional(),serverUrlTemplate:z.string().regex(/^https:\/\//).optional(),discoveryUrl:z.string().url().nullable().optional(),serviceHost:z.string().optional(),templateKey:z.string().optional(),authorizationEndpoint:z.string().url().optional(),tokenEndpoint:z.string().url().optional(),metadataUrl:z.string().url().optional(),scopesHint:z.array(z.string()).optional(),oauthAuthorizationParams:z.object({access_type:z.literal("offline").optional(),prompt:z.literal("consent").optional()}).optional(),toolArgumentDefaults:z.record(z.string(),z.unknown()).optional(),mcpSessionRequired:z.boolean().optional()}).optional(),tenantFields:z.array(field).optional(),extensionFields:z.array(field).optional(),configRequirements:z.object({atLeastOneOf:z.array(z.string().min(1)).min(1).optional()}).optional(),credentialFields:z.array(field).optional(),keyPlacement:z.object({location:z.enum(["header","query","body_json","env"]),name:z.string().min(1),prefix:z.string().nullable().optional()}).optional(),credentialSources:z.object({vercelConnect:z.object({services:z.array(z.string().min(1)).min(1),principalModes:z.array(z.enum(["app","user"])).min(1),scopes:z.array(z.string().min(1)).min(1),header:z.object({name:z.string().min(1),prefix:z.string().nullable().optional()})}).optional()}).optional(),guidanceMd:z.string().min(1),consoleLinks:z.object({register:z.string().url().optional(),keys:z.string().url().optional(),settings:z.string().url().optional(),docs:z.string().url().optional()}).optional(),warnings:z.array(z.string()).optional(),variants:z.array(z.object({key:z.string(),label:z.string(),whenToUse:z.string(),tenantFields:z.array(field).optional()})).optional(),riskTier:z.enum(["S1","S2","S3","S4"]),requiredResourceFilters:z.array(z.string()).optional()}).superRefine((v,c)=>{if((v.transport==="runtime_auth")!==Boolean(v.ai))c.addIssue({code:"custom",message:"Runtime authentication requires AI metadata and AI metadata requires runtime_auth",path:["ai"]});if(v.ai&&!AI_CONNECTION_CAPABILITIES[v.ai.provider].methods[v.ai.method])c.addIssue({code:"custom",message:"Unsupported AI sign-in method",path:["ai","method"]});if(v.ai&&v.auth!==(v.ai.method==="subscription"?"oauth":"api_key"))c.addIssue({code:"custom",message:"AI sign-in method must match authentication",path:["auth"]});if(v.oauthClientRegistration&&(v.auth!=="oauth"||v.transport!=="mcp_remote"||!v.ownershipModes.includes("dcr")))c.addIssue({code:"custom",message:"DCR client registration requires a remote MCP OAuth method with DCR ownership",path:["oauthClientRegistration"]});if(v.defaults?.mcpSessionRequired&&v.transport!=="mcp_remote")c.addIssue({code:"custom",message:"MCP session initialization preferences require remote MCP transport",path:["defaults","mcpSessionRequired"]});const purpose=v.purpose??"tool";if((purpose==="ai")!==(v.transport==="runtime_auth"))c.addIssue({code:"custom",message:"AI methods require runtime_auth and runtime_auth requires AI purpose",path:["purpose"]});if(["chat_sdk","voice"].includes(v.transport)&&purpose!=="channel")c.addIssue({code:"custom",message:"Chat SDK methods must be channel connections",path:["purpose"]});if(purpose==="channel"&&!["chat_sdk","voice"].includes(v.transport)&&!(v.provider==="agentmail"&&v.transport==="rest_api"))c.addIssue({code:"custom",message:"Channel connections must use the Chat SDK transport",path:["transport"]});if(purpose==="channel"&&((v.provider==="speko")!==(v.transport==="voice")))c.addIssue({code:"custom",message:"Speko channels require the voice transport",path:["transport"]});if(purpose==="channel"&&!v.provider)c.addIssue({code:"custom",message:"Channel connections require a chat provider",path:["provider"]});if(v.auth==="api_key"&&!v.keyPlacement&&purpose!=="channel")c.addIssue({code:"custom",message:"API-key tool methods require keyPlacement",path:["keyPlacement"]});if(v.oauthStrategy&&v.auth!=="oauth")c.addIssue({code:"custom",message:"OAuth strategies require OAuth auth",path:["oauthStrategy"]});if(v.oauthStrategy&&!v.connectorProfile)c.addIssue({code:"custom",message:"Paperclip Cloud connector methods require connectorProfile",path:["connectorProfile"]});if(v.connectorProfile&&!v.oauthStrategy)c.addIssue({code:"custom",message:"connectorProfile requires a Paperclip Cloud OAuth strategy",path:["connectorProfile"]});if(v.credentialSources?.vercelConnect&&(v.transport!=="mcp_remote"||v.auth==="none"))c.addIssue({code:"custom",message:"Vercel Connect requires an authenticated remote MCP method",path:["credentialSources","vercelConnect"]});const keys=new Set([...(v.tenantFields??[]),...(v.extensionFields??[])].map((entry)=>entry.key));for(const key of v.configRequirements?.atLeastOneOf??[])if(!keys.has(key))c.addIssue({code:"custom",message:"Config requirement references an unknown field",path:["configRequirements","atLeastOneOf"]});if(v.defaults?.serverUrl&&v.defaults.serverUrlTemplate)c.addIssue({code:"custom",message:"Use either serverUrl or serverUrlTemplate",path:["defaults"]});for(const placeholder of v.defaults?.serverUrlTemplate?.matchAll(/\{([a-zA-Z0-9_-]+)\}/g)??[])if(!keys.has(placeholder[1]))c.addIssue({code:"custom",message:"Server URL template references an unknown field",path:["defaults","serverUrlTemplate"]})});
+ export const appDefinitionSchema=z.object({experimentalFeatureKey:z.enum(INSTANCE_FEATURE_KEYS).optional(),agentInstructions:connectionInstructionTemplateSchema.optional(),aiConnectionRouter:z.object({pluginKey:z.string().min(1)}).optional(),schemaVersion:z.literal(1),slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),name:z.string().min(1),description:z.string().min(1),categories:z.array(z.enum(["ai","analytics","commerce","communication","content","data","developer","productivity","other"])).min(1),tags:z.array(z.string().min(1)).optional(),featured:z.boolean().optional(),branding:z.object({logoUrl:appBrandAssetUrlSchema,darkLogoUrl:appBrandAssetUrlSchema.optional(),backgroundColor:z.string().optional(),accentColor:z.string().optional()}),urlPatterns:z.array(z.string()),docsUrl:z.string().url().optional(),setupPrerequisite:z.object({title:z.string().min(1),description:z.string().min(1),steps:z.array(z.string().min(1)).min(1).optional(),actionLabel:z.string().min(1),actionUrl:z.string().url()} ).optional(),redirectConstraints:z.enum(["https-or-loopback-http"]).optional(),methods:z.array(connectionMethodDefSchema),suggestable:z.boolean().optional(),availability:z.object({available:z.boolean(),reason:z.string().optional(),robotEmail:z.string().optional()}).optional(),ownershipAvailability:z.object({platform_shared:z.boolean().optional(),platform_provisioned:z.boolean().optional(),customer:z.boolean().optional(),dcr:z.boolean().optional()}).optional()}).superRefine((value, ctx) => {
+   if (value.aiConnectionRouter) {
+     if (value.methods.length !== 0) ctx.addIssue({ code: "custom", message: "Pooled connectors use existing connections, not authentication methods", path: ["methods"] });
+diff --git a/server/package.json b/server/package.json
+index 3181ae0..e11c268 100644
+--- a/server/package.json
++++ b/server/package.json
+@@ -116,7 +116,9 @@
+     "svix": "1.76.1",
+     "ws": "^8.22.0",
+     "zod": "^4.4.3",
+-    "@opentelemetry/resources": "2.10.0"
++    "@opentelemetry/resources": "2.10.0",
++    "baileys": "7.0.1",
++    "qrcode": "1.5.4"
+   },
+   "bundleDependencies": [
+     "@agentclientprotocol/claude-agent-acp",
+@@ -148,7 +150,8 @@
+     "typescript": "^7.0.2",
+     "vite": "^8.2.2",
+     "vitest": "^5.0.3",
+-    "protobufjs": "7.6.6"
++    "protobufjs": "7.6.6",
++    "@types/qrcode": "1.5.6"
+   },
+   "peerDependencies": {
+     "@opentelemetry/auto-instrumentations-node": "0.79.0",
+diff --git a/server/src/routes/chat-channels.ts b/server/src/routes/chat-channels.ts
+index 6dbde75..21b0ec1 100644
+--- a/server/src/routes/chat-channels.ts
++++ b/server/src/routes/chat-channels.ts
+@@ -93,6 +93,11 @@ async function assertEndpointAccess(
+ export function chatChannelRoutes(db: Db, options: ChatChannelRouteOptions) {
+   const router = Router();
+   const service = options.service ?? chatChannelService(db, options);
++  router.get("/chat-endpoints/:endpointId/whatsapp/pairing", async (req, res) => {
++    if (!(await assertEndpointManagementAccess(req, res))) return;
++    res.setHeader("Cache-Control", "no-store");
++    res.json(await service.whatsappPairing(endpointId(req)));
++  });
+   const access = accessService(db);
+   const github = githubChatManagementService(db, options.fetch);
+ 
+diff --git a/server/src/services/chat-channels.ts b/server/src/services/chat-channels.ts
+index 6963c78..cbd0b42 100644
+--- a/server/src/services/chat-channels.ts
++++ b/server/src/services/chat-channels.ts
+@@ -1,3 +1,4 @@
++import { WhatsAppChatAdapter } from "./chat-channels/whatsapp/adapter.js";
+ import { createChatSdkMessageReceiver } from "./chat-channels/runtime/sdk-messages.js";
+ import { admitDiscordSdkMessage } from "./chat-channels/discord/messages.js";
+ import { resolveInboundConversationBinding } from "./chat-channels/inbound/conversation-binding.js";
+@@ -245,6 +246,7 @@ const REQUIRED_CREDENTIALS: Record<
+   discord: ["botToken", "applicationId", "guildId"],
+   "microsoft-teams": ["clientId", "tenantId", "clientSecret"],
+   telegram: ["botToken"],
++  whatsapp: ["sessionKey", "sessionId", "allowFrom"],
+ };
+ 
+ const SUPPORTED_GITHUB_WEBHOOK_EVENTS = new Set<string>([
+@@ -257,6 +259,7 @@ const SUPPORTED_GITHUB_WEBHOOK_EVENTS = new Set<string>([
+ ]);
+ 
+ const SUPPLIED_CREDENTIAL_KEYS: Record<ChatProvider, readonly string[]> = {
++  whatsapp: ["allowFrom"],
+   speko: ["apiKey", "signingSecret", "agentId"],
+   "imessage-photon": ["projectSecret"],
+   agentmail: [],
+@@ -279,7 +282,7 @@ const ORPHAN_FOLLOW_UP_GRACE_MS = 5_000;
+ const ORPHAN_FOLLOW_UP_MAX_ATTEMPTS = 12;
+ const PUBLICATION_ENDPOINT_CONCURRENCY = 4;
+ 
+-function leasedChatProvider(provider: string): boolean { return provider === "discord" || provider === "imessage-photon"; }
++function leasedChatProvider(provider: string): boolean { return provider === "discord" || provider === "imessage-photon" || provider === "whatsapp"; }
+ 
+ const DISCORD_GATEWAY_LEASE_POLL_MS = 100;
+ const PROVIDER_CREDENTIAL_CHECK_TIMEOUT_MS = 25_000;
+@@ -1017,6 +1020,12 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
+             enableDiscordGateway: discordOwnership !== null,
+             callbacks: {
+               onMessage: (event) => handleSdkMessage(event, context),
++              onWhatsAppAssertOwned: async () => {
++                await db.transaction(async (tx) => {
++                  if (!(await runtimeCallbackEndpoint(tx, endpoint.id, context, ["verifying", "active"]))) throw conflict("WhatsApp endpoint is no longer current");
++                  if ((await renewDiscordGatewayOwnershipForMessageAdmission(tx, endpoint.id, context)).kind !== "owned") throw conflict("WhatsApp receiver ownership changed");
++                });
++              },
+               ...createPhotonRuntimeCallbacks(db, { endpointId: endpoint.id, connectionId: endpoint.connectionId, companyId: record.endpoint.companyId, assignedAgentId: record.endpoint.assignedAgentId, context, lineId: credentials.lineId, runtimeCallbackRecord, runtimeCallbackEndpoint, renewDiscordGatewayOwnershipForMessageAdmission }),
+               onPhotonEvent: (event) => handlePhotonEvent(endpoint.id, event, context),
+               onPhotonFailure: (error) => handlePhotonFailure(endpoint.id, error, context),
+@@ -1142,7 +1151,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
+       )
+       .where(
+         and(
+-          inArray(chatEndpoints.provider, ["discord", "imessage-photon"]),
++          inArray(chatEndpoints.provider, ["discord", "imessage-photon", "whatsapp"]),
+           inArray(chatEndpoints.status, ["verifying", "active", "attention"]),
+           eq(toolConnections.status, "active"),
+           eq(toolConnections.enabled, true),
+@@ -3459,6 +3468,14 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
+   const { prepareTeamsBoardSend } = createTeamsBoardSendPreparation(db, { endpointRecord, runtimeFor });
+   const { getPublicationBatchStatus, publishComment, publishBoardMessage } = createChatPublicationRequests(db, { endpointRecord, stageTeamsBoardFileIntent, processPendingSlackBoardMessages, processPendingPublications, prepareTeamsBoardSend });
+ return {
++    whatsappPairing: async (endpointId: string) => {
++      const record = await endpointRecord(endpointId);
++      if (!record || record.endpoint.provider !== "whatsapp") throw notFound("WhatsApp endpoint not found");
++      const instance = await runtimeFor(record.endpoint, { requireDiscordOwnership: true });
++      const adapter = instance.getProviderAdapter();
++      if (!(adapter instanceof WhatsAppChatAdapter)) throw conflict("WhatsApp session unavailable");
++      return adapter.pairingStatus();
++    },
+     voice,
+     authorizeFastResponse,
+     slackRegistration,
+diff --git a/server/src/services/chat-channels/configuration.ts b/server/src/services/chat-channels/configuration.ts
+index 80fbaaf..87843b6 100644
+--- a/server/src/services/chat-channels/configuration.ts
++++ b/server/src/services/chat-channels/configuration.ts
+@@ -851,7 +851,7 @@ export function createChatConfiguration(db: Db, options: ChatConfigurationOption
+       if (next.endpoint.provider === "discord")
+         await reconcileDiscordCommands(endpoint.id, credentialLease, true);
+       await runtimeFor(next.endpoint, {
+-        requireDiscordOwnership: next.endpoint.provider === "discord",
++        requireDiscordOwnership: leasedChatProvider(next.endpoint.provider),
+         waitForDiscordOwnership: next.endpoint.provider === "discord",
+       });
+ 
+@@ -912,6 +912,7 @@ export function createChatConfiguration(db: Db, options: ChatConfigurationOption
+     userName: string,
+     credentials: Record<string, string>,
+   ): ResolvedChatSdkProviderConfig {
++    if (endpoint.provider === "whatsapp") return { provider: "whatsapp", userName, credentials: { sessionKey: credentials.sessionKey, sessionId: credentials.sessionId, allowFrom: credentials.allowFrom } };
+     if (endpoint.provider === "speko") throw conflict("Speko uses the voice runtime");
+     if (endpoint.provider === "imessage-photon") return {
+       provider: "imessage-photon", userName,
+diff --git a/server/src/services/chat-channels/credentials.ts b/server/src/services/chat-channels/credentials.ts
+index b31810e..33f89fb 100644
+--- a/server/src/services/chat-channels/credentials.ts
++++ b/server/src/services/chat-channels/credentials.ts
+@@ -1,3 +1,4 @@
++import { parseAllowFrom } from "./whatsapp/session.js";
+ import { prepareSlackInventory } from "./slack/inventory.js";
+ import { prepareGitHubInventory } from "./github/inventory.js";
+ import { prepareDiscordInventory } from "./discord/inventory.js";
+@@ -83,6 +84,11 @@ export function createChatCredentials(db: Db, options: ChatCredentialsOptions) {
+       if (typeof rawValue === "string" && rawValue.trim())
+         values[key] = key === "privateKey" ? rawValue : rawValue.trim();
+     }
++    if (endpoint.provider === "whatsapp") {
++      values.sessionKey ||= randomBytes(32).toString("hex");
++      values.sessionId ||= endpoint.id;
++      parseAllowFrom(values.allowFrom ?? "");
++    }
+     if (endpoint.provider === "telegram" && !values.webhookSecret) {
+       values.webhookSecret = randomBytes(32).toString("hex");
+     }
+@@ -105,6 +111,11 @@ export function createChatCredentials(db: Db, options: ChatCredentialsOptions) {
+     provider: ChatProvider,
+     credentials: Record<string, string>,
+   ): Promise<VerifiedProviderIdentity> {
++    if (provider === "whatsapp") {
++      parseAllowFrom(credentials.allowFrom ?? "");
++      if (!/^[a-f0-9]{64}$/.test(credentials.sessionKey ?? "") || !credentials.sessionId) throw unprocessable("WhatsApp session configuration is missing");
++      return { providerAccountId: credentials.sessionId, botExternalId: credentials.sessionId, botLabel: "WhatsApp" };
++    }
+     if (provider === "imessage-photon") return verifyPhotonCredentials(credentials);
+     if (provider === "slack") return verifySlackCredentials(credentials, fetchImpl, PROVIDER_CREDENTIAL_CHECK_TIMEOUT_MS);
+     if (provider === "discord") return verifyDiscordCredentials(credentials, fetchImpl, redactError);
+diff --git a/server/src/services/chat-channels/endpoints.ts b/server/src/services/chat-channels/endpoints.ts
+index 842860e..81714da 100644
+--- a/server/src/services/chat-channels/endpoints.ts
++++ b/server/src/services/chat-channels/endpoints.ts
+@@ -88,6 +88,7 @@ function providerSetupState(
+     case "speko":
+       return { step, providerUrl: "https://platform.speko.ai/", webhookUrl } as const;
+     case "imessage-photon": return { step, providerUrl: "https://photon.codes/", testStartedAt: endpoint.setup.testStartedAt } as const;
++    case "whatsapp": return { step, testStartedAt: endpoint.setup.testStartedAt } as const;
+     case "agentmail": return endpoint.setup;
+     case "slack": {
+       return slackSetupState({ endpoint, webhookUrl, step, assignedAgentName });
+@@ -348,7 +349,7 @@ function providerSetupState(
+         // enables that surface, even when this process is running against a
+         // database created before the column default was hardened.
+         requireAtMention: input.provider === "slack",
+-        allowGroupChats: !["microsoft-teams", "speko"].includes(input.provider),
++        allowGroupChats: !["microsoft-teams", "speko", "whatsapp"].includes(input.provider),
+         allowUnlinkedPeople: !["slack", "imessage-photon", "speko"].includes(input.provider),
+         capabilities: CAPABILITIES[input.provider],
+         setup: {
+diff --git a/server/src/services/chat-channels/provider-catalog.ts b/server/src/services/chat-channels/provider-catalog.ts
+index 5beb787..20aae58 100644
+--- a/server/src/services/chat-channels/provider-catalog.ts
++++ b/server/src/services/chat-channels/provider-catalog.ts
+@@ -12,9 +12,11 @@ const PROVIDER_LABELS: Record<ChatProvider, string> = {
+   discord: "Discord",
+   "microsoft-teams": "Microsoft Teams",
+   telegram: "Telegram",
++  whatsapp: "WhatsApp",
+ };
+ 
+ const CAPABILITIES: Record<ChatProvider, ChatAdapterCapabilities> = {
++  whatsapp: { threads: false, directMessages: true, nativeStreaming: false, messageEdits: false, messageDeletes: false, reactions: false, files: false, cards: false, actions: false, modals: false, slashCommands: false, ephemeralMessages: false, proactiveDirectMessages: false },
+   speko: { threads: false, directMessages: true, nativeStreaming: false, messageEdits: false, messageDeletes: false, reactions: false, files: false, cards: false, actions: false, modals: false, slashCommands: false, ephemeralMessages: false, proactiveDirectMessages: false },
+   "imessage-photon": { threads: false, directMessages: true, nativeStreaming: false, messageEdits: true, messageDeletes: false, reactions: false, files: true, cards: false, actions: true, modals: false, slashCommands: false, ephemeralMessages: false, proactiveDirectMessages: false },
+   agentmail: { threads: true, directMessages: true, nativeStreaming: false, messageEdits: false, messageDeletes: false, reactions: false, files: true, cards: false, actions: false, modals: false, slashCommands: false, ephemeralMessages: false, proactiveDirectMessages: true },
+diff --git a/server/src/services/chat-channels/runtime-types.ts b/server/src/services/chat-channels/runtime-types.ts
+index c0c9dce..0e70510 100644
+--- a/server/src/services/chat-channels/runtime-types.ts
++++ b/server/src/services/chat-channels/runtime-types.ts
+@@ -84,7 +84,7 @@ export type DiscordGatewayOwnership = {
+   context: RuntimeContext;
+   endpointId: string;
+   expiresAt: Date;
+-  leaseKey: "discord_gateway_runtime" | "photon_receiver_runtime";
++  leaseKey: "discord_gateway_runtime" | "photon_receiver_runtime" | "whatsapp_receiver_runtime";
+   renewTimer: ReturnType<typeof setInterval> | null;
+   renewal: Promise<void> | null;
+   stopPromise: Promise<void> | null;
+diff --git a/server/src/services/chat-channels/runtime/ownership.ts b/server/src/services/chat-channels/runtime/ownership.ts
+index 3e8bec1..f9a218d 100644
+--- a/server/src/services/chat-channels/runtime/ownership.ts
++++ b/server/src/services/chat-channels/runtime/ownership.ts
+@@ -304,7 +304,7 @@ export function createChatReceiverOwnership(db: Db, options: OwnershipOptions) {
+     context: RuntimeContext,
+     waitForOwnership: boolean,
+   ): Promise<DiscordGatewayOwnership | null> {
+-    const receiverLeaseKey = endpoint.provider === "imessage-photon" ? "photon_receiver_runtime" : DISCORD_GATEWAY_LEASE_KEY;
++    const receiverLeaseKey = endpoint.provider === "whatsapp" ? "whatsapp_receiver_runtime" : endpoint.provider === "imessage-photon" ? "photon_receiver_runtime" : DISCORD_GATEWAY_LEASE_KEY;
+     const local = discordGatewayOwnerships.get(endpoint.id);
+     if (
+       local &&
+diff --git a/server/src/services/chat-provider-lifecycle.ts b/server/src/services/chat-provider-lifecycle.ts
+index 47c1b92..d256a50 100644
+--- a/server/src/services/chat-provider-lifecycle.ts
++++ b/server/src/services/chat-provider-lifecycle.ts
+@@ -496,6 +496,7 @@ export function parseChatProviderLifecycle(
+     case "speko":
+       return []; // Voice lifecycle is reconciled against persisted sessions.
+     case "imessage-photon": return []; // Authenticated gRPC events own lifecycle.
++    case "whatsapp": return []; // Managed authenticated socket owns lifecycle.
+     case "agentmail": return [];
+     case "slack":
+       return parseSlackLifecycle(input);
+diff --git a/server/src/services/chat-sdk-runtime.ts b/server/src/services/chat-sdk-runtime.ts
+index 1adb53b..8308bb8 100644
+--- a/server/src/services/chat-sdk-runtime.ts
++++ b/server/src/services/chat-sdk-runtime.ts
+@@ -1,3 +1,4 @@
++import { WhatsAppChatAdapter } from "./chat-channels/whatsapp/adapter.js";
+ import { PhotonChatAdapter, parsePhotonThreadId } from "./photon/adapter.js";
+ import { PhotonLineAuthentication } from "./photon/cloud.js";
+ import { PhotonState } from "./photon/state.js";
+@@ -134,8 +135,8 @@ const DISCORD_GATEWAY_HEALTHY_SESSION_MS = 60_000;
+ 
+ /** Public Paperclip provider ids. The Teams SDK name remains an internal detail. */
+ export type ChatSdkProvider =
+-  "slack" | "github" | "discord" | "microsoft-teams" | "telegram" | "imessage-photon";
+-type ChatSdkAdapterKey = "slack" | "github" | "discord" | "teams" | "telegram" | "imessage-photon";
++  "slack" | "github" | "discord" | "microsoft-teams" | "telegram" | "imessage-photon" | "whatsapp";
++type ChatSdkAdapterKey = "slack" | "github" | "discord" | "teams" | "telegram" | "imessage-photon" | "whatsapp";
+ 
+ interface ProviderConfigBase {
+   /** Agent-derived native bot display/mention name. */
+@@ -209,7 +210,12 @@ export interface ResolvedPhotonChatConfig extends ProviderConfigBase {
+   intakeAfter: number;
+   credentials: { allocation?: "dedicated" | "shared"; projectId: string; projectSecret: string; lineId: string; phoneNumber: string };
+ }
++export interface ResolvedWhatsAppChatConfig extends ProviderConfigBase {
++  provider: "whatsapp";
++  credentials: { sessionKey: string; sessionId: string; allowFrom: string };
++}
+ export type ResolvedChatSdkProviderConfig =
++  | ResolvedWhatsAppChatConfig
+   | ResolvedPhotonChatConfig
+   | ResolvedSlackChatConfig
+   | ResolvedGitHubChatConfig
+@@ -464,6 +470,7 @@ export interface DiscordGatewayCallbackEvent extends ChatSdkCallbackEvent<Discor
+  * Chat SDK event escape hatches; callers must never publish them directly.
+  */
+ export interface ChatSdkRuntimeCallbacks {
++  onWhatsAppAssertOwned?(): Promise<void>;
+   onPhotonEvent?(event: PhotonEvent): Promise<void>;
+   onPhotonAssertOwned?(activeThreadId?: string): Promise<void>;
+   onPhotonCheckpoint?(sequence: number): Promise<void>;
+@@ -1354,6 +1361,7 @@ function createProviderAdapter(
+ ): Adapter {
+   const resolvedLogger = adapterLogger(logger);
+   switch (config.provider) {
++    case "whatsapp": throw new Error("WhatsApp adapter requires scoped ownership");
+     case "imessage-photon": throw new Error("Photon adapter requires scoped persistence");
+     case "slack": {
+       const adapterConfig: SlackAdapterConfig = {
+@@ -2095,7 +2103,12 @@ export class ChatSdkEndpointRuntime {
+       1,
+       Math.min(options.webhookIngressTimeoutMs ?? 2_500, 10_000),
+     );
+-    this.adapter = options.providerConfig.provider === "imessage-photon"
++    this.adapter = options.providerConfig.provider === "whatsapp"
++      ? new WhatsAppChatAdapter({ companyId: options.companyId, endpointId: options.endpointId,
++          userName: options.providerConfig.userName, credentials: options.providerConfig.credentials,
++          owned: options.enableDiscordGateway === true,
++          assertOwned: async () => { this.assertNotRetired(); if (!options.callbacks.onWhatsAppAssertOwned) throw new Error("WhatsApp ownership callback required"); await options.callbacks.onWhatsAppAssertOwned(); } })
++      : options.providerConfig.provider === "imessage-photon"
+       ? new PhotonChatAdapter(options.providerConfig.userName,
+           new PhotonLineAuthentication(options.providerConfig.credentials, options.providerConfig.credentials.projectSecret),
+           new PhotonState({ companyId: options.companyId, endpointId: options.endpointId }, options.persistence))
+diff --git a/ui/src/api/chatEndpoints.ts b/ui/src/api/chatEndpoints.ts
+index d50a675..1e080bc 100644
+--- a/ui/src/api/chatEndpoints.ts
++++ b/ui/src/api/chatEndpoints.ts
+@@ -22,7 +22,7 @@ export type {
+ } from "@paperclipai/shared";
+ 
+ export type ChatProvider =
+-  "slack" | "github" | "discord" | "microsoft-teams" | "telegram" | "agentmail" | "imessage-photon" | "speko";
++  "slack" | "github" | "discord" | "microsoft-teams" | "whatsapp" | "telegram" | "agentmail" | "imessage-photon" | "speko";
+ export type ChatEndpointStatus =
+   | "draft"
+   | "verifying"
+diff --git a/ui/src/pages/apps/chat/ChatEndpointDetail.tsx b/ui/src/pages/apps/chat/ChatEndpointDetail.tsx
+index cd58f45..b31673d 100644
+--- a/ui/src/pages/apps/chat/ChatEndpointDetail.tsx
++++ b/ui/src/pages/apps/chat/ChatEndpointDetail.tsx
+@@ -1,3 +1,4 @@
++import { WhatsAppPairing } from "./WhatsAppConnectStep";
+ import { SpekoPhoneLine } from "@/components/voice/SpekoPhoneLine";
+ import { SpekoIncomingCalls } from "@/components/voice/SpekoIncomingCalls";
+ import { SpekoCallActivityItem, SpekoUnapprovedCallActivityItem, useSpekoCallHistory } from "@/components/voice/SpekoCallHistory";
+@@ -83,6 +84,7 @@ const providerNames: Record<ChatProvider, string> = {
+   discord: "Discord",
+   "microsoft-teams": "Microsoft Teams",
+   telegram: "Telegram",
++  whatsapp: "WhatsApp",
+   "imessage-photon": "iMessage Photon",
+ };
+ 
+@@ -123,6 +125,7 @@ const providerLifecycleGuidance: Record<
+     reconnect: "Reconnect verifies the same Photon project and line allocation, then recovers eligible missed messages.",
+     remove: "Disconnect archives this channel and removes its saved secret. Your Photon project, number, subscription, and Messages history remain in Photon.",
+   },
++  whatsapp: { reconnect: "Reconnect the managed WhatsApp session and edit allowed senders.", remove: "Stops the session and removes its encryption key. Unlink the device in WhatsApp Linked devices to revoke it at WhatsApp." },
+   telegram: {
+     reconnect:
+       "Reconnect verifies this same BotFather bot and automatically refreshes its Paperclip webhook and command menu.",
+@@ -328,6 +331,7 @@ export function ChatEndpointDetail() {
+ 
+   return (
+     <div className="max-w-5xl space-y-6 pb-12">
++      {endpoint.provider === "whatsapp" && ["active", "verifying", "attention"].includes(endpoint.status) && <WhatsAppPairing endpointId={endpoint.id} />}
+       <header className="flex flex-wrap items-start justify-between gap-4">
+         <div className="flex min-w-0 items-center gap-3">
+           <AgentAvatar agent={agentQuery.data ?? { id: endpoint.assignedAgentId, name: endpoint.assignedAgentName }} size={endpoint.provider === "github" ? 64 : 48} />
+diff --git a/ui/src/pages/apps/chat/ChatEndpointSetup.tsx b/ui/src/pages/apps/chat/ChatEndpointSetup.tsx
+index c1d48a9..6166430 100644
+--- a/ui/src/pages/apps/chat/ChatEndpointSetup.tsx
++++ b/ui/src/pages/apps/chat/ChatEndpointSetup.tsx
+@@ -1,3 +1,4 @@
++import { WhatsAppConnectStep, WhatsAppPairing } from "./WhatsAppConnectStep";
+ import { SpekoProviderSetup } from "@/components/voice/SpekoProviderSetup";
+ import { NativeVoiceConversation } from "@/components/voice/NativeVoiceConversation";
+ import { buildSlackAppManifest, defaultSlackAppConfiguration } from "@paperclipai/shared";
+@@ -61,6 +62,7 @@ const providerNames: Record<ChatProvider, string> = {
+   discord: "Discord",
+   "microsoft-teams": "Microsoft Teams",
+   telegram: "Telegram",
++  whatsapp: "WhatsApp",
+   "imessage-photon": "iMessage Photon",
+ };
+ 
+@@ -312,7 +314,7 @@ function ChatSdkEndpointSetup() {
+       setManagedAutoStart(!exit);
+       setViewedStep(exit ? 0 : null);
+       syncEndpointSnapshot(next);
+-      if (next.provider === "imessage-photon" || next.provider === "slack" || next.provider === "speko") {
++      if (next.provider === "whatsapp" || next.provider === "imessage-photon" || next.provider === "slack" || next.provider === "speko") {
+         const resumed = new URLSearchParams(params);
+         resumed.set("resume", next.id);
+         setParams(resumed, { replace: true });
+@@ -642,6 +644,7 @@ function ChatSdkEndpointSetup() {
+             }}
+           />
+         )}
++        {endpoint && step === tryStep && provider === "whatsapp" && <WhatsAppPairing endpointId={endpoint.id} />}
+         {endpoint && step === tryStep && provider === "speko" && (
+           <div className="space-y-5">
+             <h1 className="text-xl font-bold">Test your Speko voice connection</h1>
+@@ -926,6 +929,7 @@ function ProviderConnectStep({
+     2,
+   );
+   if (provider === "speko") return <SpekoProviderSetup onSaveExit={() => navigate("/apps")} agentName={agentName} credentials={credentials} onChange={setCredentials} onConnect={(values) => onAction(repairing ? "reconnect" : "configure", values)} callbackUrl={endpoint.setup?.webhookUrl} pending={pending} repairing={repairing} signingSecretConfigured={endpoint.setup?.webhookSecretConfigured} />;
++  if (provider === "whatsapp") return <WhatsAppConnectStep endpoint={endpoint} pending={pending} repairing={repairing} onAction={onAction} />;
+   if (provider === "imessage-photon") return <PhotonConnectStep endpoint={endpoint} agentName={agentName} repairing={repairing} pending={pending} onAction={onAction} />;
+   if (provider === "discord") {
+     const applicationId = credentials.applicationId?.trim() ?? "";
+@@ -1806,7 +1810,7 @@ function TryStep({
+     (identity) => identity.status !== "linked",
+   );
+   const freshConversationInstruction =
+-    provider === "imessage-photon" ? "send a fresh message to your Photon number" : provider === "telegram"
++    provider === "whatsapp" ? "send a fresh direct text from an allowed sender to the paired WhatsApp account" : provider === "imessage-photon" ? "send a fresh message to your Photon number" : provider === "telegram"
+       ? "start a fresh conversation with /new and send the test message again"
+       : provider === "github"
+         ? "start a new issue or pull request conversation and mention the agent again"
+diff --git a/ui/src/pages/apps/chat/ChatIdentityConfirm.tsx b/ui/src/pages/apps/chat/ChatIdentityConfirm.tsx
+index 5700901..a3363be 100644
+--- a/ui/src/pages/apps/chat/ChatIdentityConfirm.tsx
++++ b/ui/src/pages/apps/chat/ChatIdentityConfirm.tsx
+@@ -15,6 +15,7 @@ const providerNames: Record<ChatProvider, string> = {
+   discord: "Discord",
+   "microsoft-teams": "Microsoft Teams",
+   telegram: "Telegram",
++  whatsapp: "WhatsApp",
+   agentmail: "AgentMail",
+   "imessage-photon": "iMessage Photon",
+ };
